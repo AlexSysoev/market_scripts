@@ -30,6 +30,10 @@ async def add_user(user_data: UserCreate, current_user:User = Depends(get_curren
 async def get_users(current_user: User = Depends(get_current_super_user)):
     return await UserRepository.get_users()
 
+@router.get("/{user_id}", response_model=UserResponse)
+async def get_user(user_id: int, current_user: User = Depends(get_current_super_user)):
+    return await UserRepository.get_user_by_id(id=user_id)
+
 @router.delete("/{user_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_user(user_id: int, current_user: User = Depends(get_current_super_user)):
     """Удаление пользователя"""
